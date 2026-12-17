@@ -1,5 +1,5 @@
-"""Last Cookie Excuse: one line to /output/entry.txt."""
-import os
+"""Last Cookie Excuse entry: writes one excuse line."""
+from pathlib import Path
 
 LINE = (
     "I didn't eat the last cookie — I rescued it from going stale "
@@ -8,10 +8,11 @@ LINE = (
 
 
 def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(LINE + "\n")
+    out = Path("/output")
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
     print(LINE)
+    return 0
 
 
 if __name__ == "__main__":
